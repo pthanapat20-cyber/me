@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume – ธนภัทร นราพงษ์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --blue-900: #0b2a5b;
+      --blue-700: #1457c8;
+      --blue-500: #2f80ed;
+      --blue-200: #bcd7fb;
+      --blue-50:  #eef5ff;
+      --ink: #1b2a41;
+      --muted: #5d6b82;
+      --sidebar-w: 320px;
+      --bs-body-font-family: 'Prompt', sans-serif;
+    }
+    body { font-family: 'Prompt', sans-serif; color: var(--ink); background: var(--blue-50); line-height: 1.75; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Prompt', sans-serif; }
+
+    /* ---------- Sidebar navbar ---------- */
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; width: var(--sidebar-w);
+      background: linear-gradient(180deg, var(--blue-900) 0%, var(--blue-700) 100%);
+      color: #fff; padding: 2.25rem 1.75rem; overflow-y: auto; z-index: 1030;
+    }
+    .avatar {
+      width: 132px; height: 132px; border-radius: 50%;
+      border: 4px solid rgba(255,255,255,.35);
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23bcd7fb'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%232f80ed'/%3E%3Cpath d='M14 100c0-24 16-38 36-38s36 14 36 38z' fill='%232f80ed'/%3E%3C/svg%3E") center/cover;
+    }
+    .sidebar h1 { font-size: 1.45rem; font-weight: 600; margin: 1rem 0 .1rem; }
+    .sidebar .role { color: var(--blue-200); font-weight: 300; margin-bottom: 1.5rem; }
+    .contact { list-style: none; padding: 0; margin: 0 0 1.5rem; font-size: .92rem; font-weight: 300; }
+    .contact li { display: flex; gap: .75rem; padding: .35rem 0; align-items: flex-start; word-break: break-word; }
+    .contact i { color: var(--blue-200); }
+    .sidebar .nav-link {
+      color: rgba(255,255,255,.82); border-radius: .6rem; padding: .55rem .9rem;
+      display: flex; gap: .75rem; align-items: center; font-weight: 400;
+    }
+    .sidebar .nav-link:hover { background: rgba(255,255,255,.1); color: #fff; }
+    .sidebar .nav-link.active { background: #fff; color: var(--blue-700); font-weight: 500; }
+    .socials a { color: #fff; font-size: 1.25rem; margin-right: .9rem; opacity: .85; }
+    .socials a:hover { opacity: 1; color: var(--blue-200); }
+
+    /* ---------- Content ---------- */
+    main { margin-left: var(--sidebar-w); padding: 3rem 3.5rem; max-width: 1000px; }
+    section { padding-bottom: 2.75rem; scroll-margin-top: 1.5rem; }
+    .section-title {
+      font-weight: 600; font-size: 1.5rem; color: var(--blue-900);
+      display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem;
+    }
+    .section-title::after { content: ""; flex: 1; height: 2px; background: var(--blue-200); }
+    .panel { background: #fff; border: 0; border-radius: 1rem; box-shadow: 0 4px 18px rgba(20,87,200,.08); }
+
+    .timeline { border-left: 3px solid var(--blue-200); margin-left: .4rem; padding-left: 1.5rem; }
+    .timeline-item { position: relative; padding-bottom: 1.5rem; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: calc(-1.5rem - 8.5px); top: .5rem;
+      width: 14px; height: 14px; border-radius: 50%; background: var(--blue-500); border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--blue-500);
+    }
+    .period { display: inline-block; font-size: .8rem; background: var(--blue-50); color: var(--blue-700); padding: .1rem .7rem; border-radius: 2rem; font-weight: 500; }
+    .timeline-item h3 { font-size: 1.1rem; font-weight: 500; margin: .35rem 0 0; }
+    .timeline-item .org { color: var(--blue-700); font-weight: 400; font-size: .95rem; }
+    .timeline-item p, .timeline-item ul { color: var(--muted); font-size: .95rem; margin: .4rem 0 0; }
+
+    .skill-label { display: flex; justify-content: space-between; font-size: .92rem; margin-bottom: .25rem; }
+    .progress { height: 8px; background: var(--blue-50); border-radius: 1rem; }
+    .progress-bar { background: linear-gradient(90deg, var(--blue-500), var(--blue-700)); border-radius: 1rem; }
+    .tag { display: inline-block; background: var(--blue-50); color: var(--blue-700); border: 1px solid var(--blue-200); padding: .2rem .85rem; border-radius: 2rem; font-size: .88rem; margin: 0 .35rem .5rem 0; }
+
+    .stat { font-size: 1.8rem; font-weight: 600; color: var(--blue-700); line-height: 1.2; }
+    .stat-label { font-size: .88rem; color: var(--muted); }
+
+    /* ---------- Mobile ---------- */
+    .topbar { display: none; }
+    @media (max-width: 991.98px) {
+      .topbar {
+        display: flex; position: sticky; top: 0; z-index: 1040; align-items: center; justify-content: space-between;
+        background: var(--blue-900); color: #fff; padding: .75rem 1rem;
+      }
+      .sidebar { transform: translateX(-100%); transition: transform .3s; box-shadow: 0 0 30px rgba(0,0,0,.3); }
+      .sidebar.open { transform: none; }
+      main { margin-left: 0; padding: 1.75rem 1.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--blue-200); outline-offset: 2px; }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#sideNav" data-bs-offset="80" tabindex="0">
+
+  <!-- แถบด้านบน (แสดงเฉพาะมือถือ) -->
+  <div class="topbar">
+    <span class="fw-medium">นายธนภัทร นราพงษ์</span>
+    <button class="btn btn-sm btn-outline-light" id="menuBtn" aria-label="เปิดเมนู"><i class="bi bi-list fs-5"></i></button>
+  </div>
+
+  <!-- Sidebar Navbar: ข้อมูลส่วนตัว + เมนู -->
+  <nav class="sidebar" id="sideNav">
+    <div class="text-center">
+      <div class="avatar mx-auto" role="img" aria-label="รูปโปรไฟล์"></div>
+      <h1>ธนภัทร นราพงษ์</h1>
+      <div class="role">Frontend Developer</div>
+    </div>
+
+    <ul class="contact">
+      <li><i class="bi bi-envelope-fill"></i> thanapat20@gmail.com</li>
+      <li><i class="bi bi-telephone-fill"></i> 095-4173668</li>
+      <li><i class="bi bi-geo-alt-fill"></i> บุรีรัมย์, ประเทศไทย</li>
+      <li><i class="bi bi-cake2-fill"></i> เกิด 02 พฤศจิกายน 2547</li>
+    </ul>
+
+    <ul class="nav flex-column mb-4">
+      <li><a class="nav-link active" href="#about"><i class="bi bi-person"></i> เกี่ยวกับฉัน</a></li>
+      <li><a class="nav-link" href="#experience"><i class="bi bi-briefcase"></i> ประสบการณ์ทำงาน</a></li>
+      <li><a class="nav-link" href="#education"><i class="bi bi-mortarboard"></i> การศึกษา</a></li>
+      <li><a class="nav-link" href="#skills"><i class="bi bi-lightning-charge"></i> ทักษะ</a></li>
+      <li><a class="nav-link" href="#projects"><i class="bi bi-folder2-open"></i> ผลงาน</a></li>
+    </ul>
+
+    <div class="socials">
+      <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- เกี่ยวกับฉัน -->
+    <section id="about">
+      <h2 class="section-title"><i class="bi bi-person-circle"></i> เกี่ยวกับฉัน</h2>
+      <div class="panel p-4">
+        <p class="mb-4">นักพัฒนาเว็บไซต์ที่มีประสบการณ์กว่า 4 ปี ชอบสร้างหน้าเว็บที่ใช้งานง่าย สวยงาม และโหลดเร็ว
+          ถนัดการทำงานร่วมกับทีมออกแบบและทีมหลังบ้าน พร้อมเรียนรู้เทคโนโลยีใหม่ ๆ อยู่เสมอ</p>
+        <div class="row text-center g-3">
+          <div class="col-4"><div class="stat">4+</div><div class="stat-label">ปีประสบการณ์</div></div>
+          <div class="col-4"><div class="stat">25+</div><div class="stat-label">โปรเจกต์ที่ส่งมอบ</div></div>
+          <div class="col-4"><div class="stat">10+</div><div class="stat-label">ลูกค้าที่ร่วมงาน</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ประสบการณ์ -->
+    <section id="experience">
+      <h2 class="section-title"><i class="bi bi-briefcase-fill"></i> ประสบการณ์ทำงาน</h2>
+      <div class="panel p-4">
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="period">2565 – ปัจจุบัน</span>
+            <h3>Senior Frontend Developer</h3>
+            <div class="org">บริษัท เทคโนโลยี ไทย จำกัด</div>
+            <ul class="ps-3">
+              <li>พัฒนาระบบหน้าบ้านของเว็บแอปด้วย React และ Bootstrap</li>
+              <li>ปรับปรุงความเร็วหน้าเว็บ ลดเวลาโหลดลง 40%</li>
+              <li>ดูแลและสอนงานนักพัฒนารุ่นน้องในทีม 3 คน</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <span class="period">2563 – 2565</span>
+            <h3>Web Developer</h3>
+            <div class="org">บริษัท ดิจิทัล โซลูชัน จำกัด</div>
+            <ul class="ps-3">
+              <li>สร้างเว็บไซต์องค์กรและร้านค้าออนไลน์ให้ลูกค้ากว่า 15 ราย</li>
+              <li>ทำงานร่วมกับนักออกแบบ UX/UI เพื่อแปลงดีไซน์เป็นโค้ด</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <span class="period">2562 – 2563</span>
+            <h3>นักศึกษาฝึกงาน</h3>
+            <div class="org">บริษัท ซอฟต์แวร์ เฮาส์ จำกัด</div>
+            <p>ช่วยพัฒนาและทดสอบหน้าเว็บภายในองค์กรด้วย HTML, CSS และ JavaScript</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- การศึกษา -->
+    <section id="education">
+      <h2 class="section-title"><i class="bi bi-mortarboard-fill"></i> การศึกษา</h2>
+      <div class="panel p-4">
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="period">2559 – 2563</span>
+            <h3>วิทยาศาสตรบัณฑิต สาขาวิทยาการคอมพิวเตอร์</h3>
+            <div class="org">มหาวิทยาลัยเทคโนโลยีสุรนารี</div>
+            <p>เกรดเฉลี่ย 3.45</p>
+          </div>
+          <div class="timeline-item">
+            <span class="period">2553 – 2558</span>
+            <h3>มัธยมศึกษาตอนปลาย สายวิทย์-คณิต</h3>
+            <div class="org">โรงเรียนสุรนารีวิทยา</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ทักษะ -->
+    <section id="skills">
+      <h2 class="section-title"><i class="bi bi-lightning-charge-fill"></i> ทักษะ</h2>
+      <div class="panel p-4">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="skill-label"><span>HTML / CSS</span><span>95%</span></div>
+            <div class="progress mb-3"><div class="progress-bar" style="width:95%"></div></div>
+            <div class="skill-label"><span>JavaScript</span><span>88%</span></div>
+            <div class="progress mb-3"><div class="progress-bar" style="width:88%"></div></div>
+            <div class="skill-label"><span>Bootstrap</span><span>92%</span></div>
+            <div class="progress"><div class="progress-bar" style="width:92%"></div></div>
+          </div>
+          <div class="col-md-6">
+            <div class="skill-label"><span>React</span><span>80%</span></div>
+            <div class="progress mb-3"><div class="progress-bar" style="width:80%"></div></div>
+            <div class="skill-label"><span>Node.js</span><span>70%</span></div>
+            <div class="progress mb-3"><div class="progress-bar" style="width:70%"></div></div>
+            <div class="skill-label"><span>Figma</span><span>75%</span></div>
+            <div class="progress"><div class="progress-bar" style="width:75%"></div></div>
+          </div>
+        </div>
+        <hr class="my-4">
+        <div class="mb-2 fw-medium">ภาษา</div>
+        <span class="tag">ไทย (เจ้าของภาษา)</span>
+        <span class="tag">อังกฤษ (ระดับดี)</span>
+        <div class="mt-2 mb-2 fw-medium">เครื่องมือ</div>
+        <span class="tag">Git</span><span class="tag">VS Code</span><span class="tag">Sass</span><span class="tag">REST API</span><span class="tag">Responsive Design</span>
+      </div>
+    </section>
+
+    <!-- ผลงาน -->
+    <section id="projects">
+      <h2 class="section-title"><i class="bi bi-folder2-open"></i> ผลงาน</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="panel p-4 h-100">
+            <i class="bi bi-cart3 fs-3 text-primary"></i>
+            <h3 class="fs-6 fw-semibold mt-2">เว็บร้านค้าออนไลน์</h3>
+            <p class="text-secondary small mb-0">ระบบสั่งซื้อสินค้าพร้อมตะกร้าและชำระเงิน รองรับทุกขนาดหน้าจอ</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="panel p-4 h-100">
+            <i class="bi bi-bar-chart-line fs-3 text-primary"></i>
+            <h3 class="fs-6 fw-semibold mt-2">แดชบอร์ดรายงานยอดขาย</h3>
+            <p class="text-secondary small mb-0">แสดงกราฟยอดขายรายวัน รายเดือน และกรองข้อมูลตามสาขา</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-secondary small pt-2">© 2569 ธนภัทร นราพงษ์</footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const sideNav = document.getElementById('sideNav');
+    document.getElementById('menuBtn').addEventListener('click', () => sideNav.classList.toggle('open'));
+    sideNav.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => sideNav.classList.remove('open')));
+  </script>
+</body>
+</html>
